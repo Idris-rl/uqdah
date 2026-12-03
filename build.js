@@ -13,7 +13,8 @@ const PKGS = {
   tf: "@huggingface/transformers@3.5.2",
 };
 const EXPECT = {
-  "index.html": "924558946d1b3cc939e9f20d1e1eed911589a16b",
+  "index.html": "97124dc2e85b85a508dd50dc9b8ebb398a3e5883",
+  "sw.js": "e316641d73e7a797f13d5c6c88550ce6c3e9a2c7",
   model: "f3ffca8ddb46b4642cb6004d46fec8d07480173c",
   tokenizer: "0fa80703862a830c3905352086e59299ed06b2b2",
   ortwasm: "37b188561166497e3e34ff3dea8a6a5f81379df2",
@@ -43,6 +44,9 @@ const html = fs.readFileSync("index.html");
 check("index.html", html);
 fs.mkdirSync(path.join(OUT, "ai/models/multilingual-e5-small/onnx"), { recursive: true });
 fs.writeFileSync(path.join(OUT, "index.html"), html);
+const sw = fs.readFileSync("sw.js");
+check("sw.js", sw);
+fs.writeFileSync(path.join(OUT, "sw.js"), sw);
 
 function chunk(buf, size, prefix) {
   for (let i = 0, n = 0; i < buf.length; i += size, n++) {

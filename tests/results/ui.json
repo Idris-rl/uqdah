@@ -1,0 +1,161 @@
+{
+ "date": "2026-12-03T09:16:19.909Z",
+ "results": [
+  {
+   "name": "view #simple en 1280px fits width",
+   "pass": true,
+   "info": "scrollWidth 1280"
+  },
+  {
+   "name": "view #check en 1280px fits width",
+   "pass": true,
+   "info": "scrollWidth 1280"
+  },
+  {
+   "name": "dir en",
+   "pass": true
+  },
+  {
+   "name": "view #how en 1280px fits width",
+   "pass": true,
+   "info": "scrollWidth 1280"
+  },
+  {
+   "name": "view #demo en 1280px fits width",
+   "pass": true,
+   "info": "scrollWidth 1280"
+  },
+  {
+   "name": "view #simple ar 1280px fits width",
+   "pass": true,
+   "info": "scrollWidth 1280"
+  },
+  {
+   "name": "view #check ar 1280px fits width",
+   "pass": true,
+   "info": "scrollWidth 1280"
+  },
+  {
+   "name": "dir ar",
+   "pass": true
+  },
+  {
+   "name": "view #how ar 1280px fits width",
+   "pass": true,
+   "info": "scrollWidth 1280"
+  },
+  {
+   "name": "view #demo ar 1280px fits width",
+   "pass": true,
+   "info": "scrollWidth 1280"
+  },
+  {
+   "name": "view #simple en 390px fits width",
+   "pass": true,
+   "info": "scrollWidth 390"
+  },
+  {
+   "name": "view #check en 390px fits width",
+   "pass": true,
+   "info": "scrollWidth 390"
+  },
+  {
+   "name": "dir en",
+   "pass": true
+  },
+  {
+   "name": "view #how en 390px fits width",
+   "pass": true,
+   "info": "scrollWidth 390"
+  },
+  {
+   "name": "view #demo en 390px fits width",
+   "pass": true,
+   "info": "scrollWidth 390"
+  },
+  {
+   "name": "view #simple ar 390px fits width",
+   "pass": true,
+   "info": "scrollWidth 390"
+  },
+  {
+   "name": "view #check ar 390px fits width",
+   "pass": true,
+   "info": "scrollWidth 390"
+  },
+  {
+   "name": "dir ar",
+   "pass": true
+  },
+  {
+   "name": "view #how ar 390px fits width",
+   "pass": true,
+   "info": "scrollWidth 390"
+  },
+  {
+   "name": "view #demo ar 390px fits width",
+   "pass": true,
+   "info": "scrollWidth 390"
+  },
+  {
+   "name": "simulator: revised exposure SAR 8.27M, marked hypothetical",
+   "pass": true,
+   "info": "Effect of the selected measures Hypothetical Existing portfolio exposure SAR 6.65M If accepted without conditions SAR 10.07M After selected mitigation SAR 8.27M"
+  },
+  {
+   "name": "simulator: evidence ticked shows confirmed",
+   "pass": true
+  },
+  {
+   "name": "threshold 20M: summit no longer exceeded",
+   "pass": true,
+   "info": "Pending verification Possible shared supplier: Arc Stage & Sound If “Arc Stage a"
+  },
+  {
+   "name": "report downloads with exposure figures",
+   "pass": true,
+   "info": "6865 bytes"
+  },
+  {
+   "name": "CSV import reads the template",
+   "pass": true
+  },
+  {
+   "name": "CSV import rejects invalid rows with reasons",
+   "pass": true
+  },
+  {
+   "name": "guided demo runs all 8 steps",
+   "pass": true,
+   "info": " Step 8 of 8 Every number links to its source document. Uqdah does not accept, decline or issue cove"
+  },
+  {
+   "name": "demo summary shows live numbers",
+   "pass": true
+  },
+  {
+   "name": "reset clears decisions and mitigations",
+   "pass": true,
+   "info": "{\"dec\":0,\"mitSelected\":0,\"thr\":10000000}"
+  },
+  {
+   "name": "offline files cached",
+   "pass": true,
+   "info": "20 files"
+  },
+  {
+   "name": "offline: page loads with banner",
+   "pass": true
+  },
+  {
+   "name": "offline: live AI reading works from cache",
+   "pass": true,
+   "info": "4307 ms incl. model start"
+  },
+  {
+   "name": "no page errors",
+   "pass": true,
+   "info": ""
+  }
+ ]
+}
