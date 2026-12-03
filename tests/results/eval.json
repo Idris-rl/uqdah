@@ -1,0 +1,431 @@
+{
+ "date": "2026-12-03T09:16:23.456Z",
+ "cases": 40,
+ "modelLoadMs": 2634,
+ "modes": {
+  "rules:dev": {
+   "cases": 30,
+   "fieldAccuracy": 99.6,
+   "perField": {
+    "name": "30/30",
+    "type": "30/30",
+    "start": "30/30",
+    "end": "30/30",
+    "limit": "30/30",
+    "ded": "30/30",
+    "loss": "30/30",
+    "cover": "29/30"
+   },
+   "matching": {
+    "tp": 46,
+    "fp": 0,
+    "fn": 8,
+    "tn": 36,
+    "foundByAi": 0,
+    "precision": 100,
+    "recall": 85.2,
+    "viaCr": 10,
+    "viaName": 36,
+    "viaAi": 0
+   },
+   "medianReadMs": 0.4,
+   "medianCalcMs": 0.2,
+   "errors": [
+    {
+     "id": "en02",
+     "field": "match.venue",
+     "expected": "vn5",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "en02",
+     "field": "match.power",
+     "expected": "pw2",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "en05",
+     "field": "match.venue",
+     "expected": "vn7",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "en06",
+     "field": "match.power",
+     "expected": "pw2",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "en11",
+     "field": "match.venue",
+     "expected": "vn3",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "en11",
+     "field": "match.power",
+     "expected": "pw3",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "ar02",
+     "field": "match.venue",
+     "expected": "vn5",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "ar05",
+     "field": "match.venue",
+     "expected": "vn7",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "ar10",
+     "field": "cover",
+     "expected": "covered",
+     "got": "unknown"
+    }
+   ]
+  },
+  "rules:holdout": {
+   "cases": 10,
+   "fieldAccuracy": 98.8,
+   "perField": {
+    "name": "10/10",
+    "type": "9/10",
+    "start": "10/10",
+    "end": "10/10",
+    "limit": "10/10",
+    "ded": "10/10",
+    "loss": "10/10",
+    "cover": "10/10"
+   },
+   "matching": {
+    "tp": 13,
+    "fp": 0,
+    "fn": 5,
+    "tn": 12,
+    "foundByAi": 0,
+    "precision": 100,
+    "recall": 72.2,
+    "viaCr": 3,
+    "viaName": 10,
+    "viaAi": 0
+   },
+   "medianReadMs": 0.2,
+   "medianCalcMs": 0.2,
+   "errors": [
+    {
+     "id": "h01",
+     "field": "match.venue",
+     "expected": "vn1",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "h01",
+     "field": "match.power",
+     "expected": "pw2",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "h02",
+     "field": "type",
+     "expected": null,
+     "got": "exhibition"
+    },
+    {
+     "id": "h02",
+     "field": "match.stage",
+     "expected": "st3",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "h03",
+     "field": "match.venue",
+     "expected": "vn3",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "h08",
+     "field": "match.venue",
+     "expected": "vn3",
+     "got": null,
+     "raw": ""
+    }
+   ]
+  },
+  "rules:all": {
+   "cases": 40,
+   "fieldAccuracy": 99.4,
+   "perField": {
+    "name": "40/40",
+    "type": "39/40",
+    "start": "40/40",
+    "end": "40/40",
+    "limit": "40/40",
+    "ded": "40/40",
+    "loss": "40/40",
+    "cover": "39/40"
+   },
+   "matching": {
+    "tp": 59,
+    "fp": 0,
+    "fn": 13,
+    "tn": 48,
+    "foundByAi": 0,
+    "precision": 100,
+    "recall": 81.9,
+    "viaCr": 13,
+    "viaName": 46,
+    "viaAi": 0
+   },
+   "medianReadMs": 0.3,
+   "medianCalcMs": 0.2,
+   "errors": [
+    {
+     "id": "en02",
+     "field": "match.venue",
+     "expected": "vn5",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "en02",
+     "field": "match.power",
+     "expected": "pw2",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "en05",
+     "field": "match.venue",
+     "expected": "vn7",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "en06",
+     "field": "match.power",
+     "expected": "pw2",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "en11",
+     "field": "match.venue",
+     "expected": "vn3",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "en11",
+     "field": "match.power",
+     "expected": "pw3",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "ar02",
+     "field": "match.venue",
+     "expected": "vn5",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "ar05",
+     "field": "match.venue",
+     "expected": "vn7",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "ar10",
+     "field": "cover",
+     "expected": "covered",
+     "got": "unknown"
+    },
+    {
+     "id": "h01",
+     "field": "match.venue",
+     "expected": "vn1",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "h01",
+     "field": "match.power",
+     "expected": "pw2",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "h02",
+     "field": "type",
+     "expected": null,
+     "got": "exhibition"
+    },
+    {
+     "id": "h02",
+     "field": "match.stage",
+     "expected": "st3",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "h03",
+     "field": "match.venue",
+     "expected": "vn3",
+     "got": null,
+     "raw": ""
+    },
+    {
+     "id": "h08",
+     "field": "match.venue",
+     "expected": "vn3",
+     "got": null,
+     "raw": ""
+    }
+   ]
+  },
+  "ai:dev": {
+   "cases": 30,
+   "fieldAccuracy": 99.6,
+   "perField": {
+    "name": "30/30",
+    "type": "30/30",
+    "start": "30/30",
+    "end": "30/30",
+    "limit": "30/30",
+    "ded": "30/30",
+    "loss": "30/30",
+    "cover": "29/30"
+   },
+   "matching": {
+    "tp": 54,
+    "fp": 1,
+    "fn": 0,
+    "tn": 35,
+    "foundByAi": 8,
+    "precision": 98.2,
+    "recall": 100,
+    "viaCr": 11,
+    "viaName": 43,
+    "viaAi": 0
+   },
+   "medianReadMs": 460.8,
+   "medianCalcMs": 0.4,
+   "errors": [
+    {
+     "id": "ar10",
+     "field": "cover",
+     "expected": "covered",
+     "got": "unknown"
+    },
+    {
+     "id": "ar14",
+     "field": "match.stage",
+     "expected": null,
+     "got": "st3",
+     "raw": "صدى برو للصوتيات"
+    }
+   ]
+  },
+  "ai:holdout": {
+   "cases": 10,
+   "fieldAccuracy": 98.8,
+   "perField": {
+    "name": "10/10",
+    "type": "9/10",
+    "start": "10/10",
+    "end": "10/10",
+    "limit": "10/10",
+    "ded": "10/10",
+    "loss": "10/10",
+    "cover": "10/10"
+   },
+   "matching": {
+    "tp": 18,
+    "fp": 0,
+    "fn": 0,
+    "tn": 12,
+    "foundByAi": 5,
+    "precision": 100,
+    "recall": 100,
+    "viaCr": 4,
+    "viaName": 14,
+    "viaAi": 0
+   },
+   "medianReadMs": 472.4,
+   "medianCalcMs": 0.3,
+   "errors": [
+    {
+     "id": "h02",
+     "field": "type",
+     "expected": null,
+     "got": "exhibition"
+    }
+   ]
+  },
+  "ai:all": {
+   "cases": 40,
+   "fieldAccuracy": 99.4,
+   "perField": {
+    "name": "40/40",
+    "type": "39/40",
+    "start": "40/40",
+    "end": "40/40",
+    "limit": "40/40",
+    "ded": "40/40",
+    "loss": "40/40",
+    "cover": "39/40"
+   },
+   "matching": {
+    "tp": 72,
+    "fp": 1,
+    "fn": 0,
+    "tn": 47,
+    "foundByAi": 13,
+    "precision": 98.6,
+    "recall": 100,
+    "viaCr": 15,
+    "viaName": 57,
+    "viaAi": 0
+   },
+   "medianReadMs": 460.8,
+   "medianCalcMs": 0.3,
+   "errors": [
+    {
+     "id": "ar10",
+     "field": "cover",
+     "expected": "covered",
+     "got": "unknown"
+    },
+    {
+     "id": "ar14",
+     "field": "match.stage",
+     "expected": null,
+     "got": "st3",
+     "raw": "صدى برو للصوتيات"
+    },
+    {
+     "id": "h02",
+     "field": "type",
+     "expected": null,
+     "got": "exhibition"
+    }
+   ]
+  }
+ }
+}

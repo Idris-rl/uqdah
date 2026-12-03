@@ -1,0 +1,80 @@
+{
+ "date": "2026-12-03T09:15:51.076Z",
+ "settings": 72,
+ "checks": 1461,
+ "fails": 0,
+ "regressions": [
+  {
+   "k": "summit",
+   "status": "over",
+   "main": {
+    "role": "power",
+    "id": "pw1",
+    "before": 6650000,
+    "after": 10070000,
+    "unclear": 2375000,
+    "n": 3
+   }
+  },
+  {
+   "k": "gala",
+   "status": "over",
+   "main": {
+    "role": "stage",
+    "id": "st1",
+    "before": 8265000,
+    "after": 10640000,
+    "unclear": 1710000,
+    "n": 6
+   }
+  },
+  {
+   "k": "expo",
+   "status": "pending",
+   "main": {
+    "role": "venue",
+    "id": "vn1",
+    "before": 2660000,
+    "after": 4940000,
+    "unclear": 2375000,
+    "n": 2
+   }
+  },
+  {
+   "k": "fair",
+   "status": "none",
+   "main": null
+  }
+ ],
+ "properties": [
+  [
+   "threshold 20M -> summit not over",
+   true
+  ],
+  [
+   "threshold 5M -> summit over",
+   true
+  ],
+  [
+   "headline uses one scenario, not a sum",
+   true
+  ],
+  [
+   "no Infinity or NaN shown (zero baseline)",
+   true
+  ],
+  [
+   "missing estimated loss -> insufficient, not 0",
+   true
+  ],
+  [
+   "excluded cover adds nothing",
+   true
+  ],
+  [
+   "unknown cover is not counted as covered",
+   true
+  ]
+ ],
+ "problems": []
+}

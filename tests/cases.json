@@ -1,0 +1,885 @@
+{
+ "about": "Labelled extraction and matching cases for Uqdah, written by the developer. 'dev' cases were used while fixing the rules; 'holdout' cases were written afterwards and were not used to change the code. Not an independent benchmark. Expected values follow what each text states; null means not stated or not valid.",
+ "cases": [
+  {
+   "id": "en01",
+   "lang": "en",
+   "note": "clean labelled",
+   "text": "Application: Riyadh Tech Summit\nEvent type: Conference\nEvent dates: 3-4 March 2027\nVenue: Eastgate Convention Hall\nTemporary power: Diyaa Temp Power Co. (CR 7000000141)\nStage and sound: Layan Event Production\nCancellation limit: SAR 2,500,000. Deductible: SAR 125,000.\nEstimated covered loss: SAR 2,500,000.\nSupplier failure: covered.",
+   "expected": {
+    "name": "Riyadh Tech Summit",
+    "type": "conference",
+    "start": "2027-03-03",
+    "end": "2027-03-04",
+    "limit": 2500000,
+    "ded": 125000,
+    "loss": 2500000,
+    "cover": "covered"
+   },
+   "match": {
+    "venue": "vn2",
+    "power": "pw1",
+    "stage": "st2"
+   },
+   "set": "dev"
+  },
+  {
+   "id": "en02",
+   "lang": "en",
+   "note": "decimal millions, no loss, no cover statement",
+   "text": "Insurance application for the Jeddah Food Festival.\nThe festival runs from 18 to 20 March 2027 at Riverside Park.\nPower will be provided by Sahm Generators.\nWe request a cancellation limit of SAR 3.2 million with a deductible of SAR 160,000.",
+   "expected": {
+    "name": "Jeddah Food Festival",
+    "type": "festival",
+    "start": "2027-03-18",
+    "end": "2027-03-20",
+    "limit": 3200000,
+    "ded": 160000,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn5",
+    "power": "pw2",
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "en03",
+   "lang": "en",
+   "note": "submitted date to ignore, limit+deductible in one sentence",
+   "text": "Event: Gulf Design Week\nSubmitted on 2 November 2026.\nEvent dates: 9-11 April 2027. Setup from 7 April 2027.\nVenue: Northfield Exhibition Center\nLimit and deductible: SAR 1,800,000 and SAR 90,000.\nSupplier failure cover: not stated in the wording, to be confirmed.",
+   "expected": {
+    "name": "Gulf Design Week",
+    "type": null,
+    "start": "2027-04-09",
+    "end": "2027-04-11",
+    "limit": 1800000,
+    "ded": 90000,
+    "loss": null,
+    "cover": "unknown"
+   },
+   "match": {
+    "venue": "vn1",
+    "power": null,
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "en04",
+   "lang": "en",
+   "note": "excluded cover, M/K suffix",
+   "text": "Application: Winter Lights Concert\nDate: 22 January 2027\nVenue: City Arena\nStage, sound and lighting: ARC Stage and Sound Est. (CR 7000000233)\nSum insured SAR 2.2M; excess SAR 110K.\nSupplier failure is excluded under clause 4.2.",
+   "expected": {
+    "name": "Winter Lights Concert",
+    "type": "concert",
+    "start": "2027-01-22",
+    "end": "2027-01-22",
+    "limit": 2200000,
+    "ded": 110000,
+    "loss": null,
+    "cover": "excluded"
+   },
+   "match": {
+    "venue": "vn3",
+    "power": null,
+    "stage": "st1"
+   },
+   "set": "dev"
+  },
+  {
+   "id": "en05",
+   "lang": "en",
+   "note": "title contains 'Hall' (not a venue), deductible percent",
+   "text": "Grand Hall Business Awards\nThe awards dinner will take place on 15 May 2027 in the Lakeside Pavilion.\nPower: Watan Power Solutions, backup generator confirmed by the supplier.\nCoverage limit SAR 900,000, deductible 5% of the limit.",
+   "expected": {
+    "name": "Grand Hall Business Awards",
+    "type": null,
+    "start": "2027-05-15",
+    "end": "2027-05-15",
+    "limit": 900000,
+    "ded": 45000,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn7",
+    "power": "pw3",
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "en06",
+   "lang": "en",
+   "note": "dd/mm/yyyy dates",
+   "text": "Application: Desert Marathon 2027\nEvent dates: 12/02/2027 - 13/02/2027\nLocation: Desert Camp Grounds\nGenerators supplied by Sahm Generators (CR 7000000388)\nCancellation limit: SAR 1,250,000\nDeductible: SAR 62,500\nEstimated covered loss: SAR 1,000,000",
+   "expected": {
+    "name": "Desert Marathon 2027",
+    "type": "sports",
+    "start": "2027-02-12",
+    "end": "2027-02-13",
+    "limit": 1250000,
+    "ded": 62500,
+    "loss": 1000000,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn9",
+    "power": "pw2",
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "en07",
+   "lang": "en",
+   "note": "invalid date, missing deductible",
+   "text": "Application: Startup Pitch Night\nEvent dates: 30 February 2027\nVenue: University Conference Centre\nLimit: SAR 600,000",
+   "expected": {
+    "name": "Startup Pitch Night",
+    "type": null,
+    "start": null,
+    "end": null,
+    "limit": 600000,
+    "ded": null,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn8",
+    "power": null,
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "en08",
+   "lang": "en",
+   "note": "cross-month, unknown power supplier",
+   "text": "Application: Coastal Book Fair\nEvent dates: 28 April to 2 May 2027\nVenue: Old Town Square\nAudio-visual: Sadaa Audio Visual\nPower: Bright Spark Rentals\nLimit SAR 1.5 million. Deductible SAR 75,000. Estimated covered loss SAR 1.2 million.\nSupplier failure: covered.",
+   "expected": {
+    "name": "Coastal Book Fair",
+    "type": "exhibition",
+    "start": "2027-04-28",
+    "end": "2027-05-02",
+    "limit": 1500000,
+    "ded": 75000,
+    "loss": 1200000,
+    "cover": "covered"
+   },
+   "match": {
+    "venue": "vn6",
+    "power": null,
+    "stage": "st3"
+   },
+   "set": "dev"
+  },
+  {
+   "id": "en09",
+   "lang": "en",
+   "note": "ISO dates, venue not in portfolio",
+   "text": "Event: Health Innovation Forum\nPlanned for 2027-06-08 to 2027-06-09.\nVenue: Crown Hotel Ballroom\nNo temporary power or stage supplier; the hotel provides everything.\nCancellation limit SAR 750,000. Deductible SAR 37,500.",
+   "expected": {
+    "name": "Health Innovation Forum",
+    "type": "conference",
+    "start": "2027-06-08",
+    "end": "2027-06-09",
+    "limit": 750000,
+    "ded": 37500,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": null,
+    "power": null,
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "en10",
+   "lang": "en",
+   "note": "alias without CR",
+   "text": "Application: Family Fun Carnival\nEvent dates: 5-7 March 2027\nVenue: Al Wadi Open Grounds\nPower: Diyaa Power Rental\nStage: Layan Event Production (CR 7000000417)\nCancellation limit: SAR 4,000,000. Deductible: SAR 200,000.\nSupplier failure: covered under the extension.",
+   "expected": {
+    "name": "Family Fun Carnival",
+    "type": "festival",
+    "start": "2027-03-05",
+    "end": "2027-03-07",
+    "limit": 4000000,
+    "ded": 200000,
+    "loss": null,
+    "cover": "covered"
+   },
+   "match": {
+    "venue": "vn4",
+    "power": "pw1",
+    "stage": "st2"
+   },
+   "set": "dev"
+  },
+  {
+   "id": "en11",
+   "lang": "en",
+   "note": "one-line slash format",
+   "text": "Tech Night / 2027-03-20 / City Arena / Power by Watan Power Solutions / Limit 2 million / Deductible 100k",
+   "expected": {
+    "name": "Tech Night",
+    "type": null,
+    "start": "2027-03-20",
+    "end": "2027-03-20",
+    "limit": 2000000,
+    "ded": 100000,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn3",
+    "power": "pw3",
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "en12",
+   "lang": "en",
+   "note": "dates without a year",
+   "text": "Application: Spring Car Show\nEvent dates: 14-16 May\nVenue: Northfield Exhibition Centre\nLimit: SAR 2,000,000. Deductible: SAR 100,000.",
+   "expected": {
+    "name": "Spring Car Show",
+    "type": "exhibition",
+    "start": null,
+    "end": null,
+    "limit": 2000000,
+    "ded": 100000,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn1",
+    "power": null,
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "en13",
+   "lang": "en",
+   "note": "missing limit and deductible",
+   "text": "Application: Corporate Leadership Retreat\nEvent dates: 10-11 October 2027\nVenue: Lakeside Pavilion\nStage and sound: Echo Pro Audio\nSupplier failure cover: covered.\nEstimated covered loss: SAR 800,000.",
+   "expected": {
+    "name": "Corporate Leadership Retreat",
+    "type": null,
+    "start": "2027-10-10",
+    "end": "2027-10-11",
+    "limit": null,
+    "ded": null,
+    "loss": 800000,
+    "cover": "covered"
+   },
+   "match": {
+    "venue": "vn7",
+    "power": null,
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "en14",
+   "lang": "en",
+   "note": "limit and deductible in one sentence",
+   "text": "Application: Classical Music Evening\nEvent date: 3 December 2027\nVenue: Riverside Park\nPower: Diyaa Temporary Power (CR 7000000141), standby generator: none.\nStage: Arc Stage & Sound\nThe cancellation limit is SAR 1,100,000 and the deductible is SAR 55,000.",
+   "expected": {
+    "name": "Classical Music Evening",
+    "type": "concert",
+    "start": "2027-12-03",
+    "end": "2027-12-03",
+    "limit": 1100000,
+    "ded": 55000,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn5",
+    "power": "pw1",
+    "stage": "st1"
+   },
+   "set": "dev"
+  },
+  {
+   "id": "en15",
+   "lang": "en",
+   "note": "partial loss estimate",
+   "text": "Application: Esports Championship\nEvent dates: 1-3 August 2027\nVenue: City Arena\nPower: Sahm Generators\nCancellation limit: SAR 5,000,000. Deductible: SAR 250,000. Estimated covered loss: SAR 3,500,000.\nSupplier failure: unclear.",
+   "expected": {
+    "name": "Esports Championship",
+    "type": "sports",
+    "start": "2027-08-01",
+    "end": "2027-08-03",
+    "limit": 5000000,
+    "ded": 250000,
+    "loss": 3500000,
+    "cover": "unknown"
+   },
+   "match": {
+    "venue": "vn3",
+    "power": "pw2",
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "ar01",
+   "lang": "ar",
+   "note": "Arabic-Indic digits and separators",
+   "text": "طلب تأمين: قمة الرياض للتقنية\nنوع الفعالية: مؤتمر\nتاريخ الفعالية: ٣-٤ مارس ٢٠٢٧\nالموقع: قاعة البوابة الشرقية\nالطاقة المؤقتة: شركة ضياء للطاقة (سجل تجاري ٧٠٠٠٠٠٠١٤١)\nالمسرح والصوت: ليان لإنتاج الفعاليات\nحد تعويض الإلغاء: ٢٬٥٠٠٬٠٠٠ ريال. التحمل: ١٢٥٬٠٠٠ ريال.\nالخسارة المغطاة المقدرة: ٢٬٥٠٠٬٠٠٠ ريال.\nتعطّل المورّد: مغطى.",
+   "expected": {
+    "name": "قمة الرياض للتقنية",
+    "type": "conference",
+    "start": "2027-03-03",
+    "end": "2027-03-04",
+    "limit": 2500000,
+    "ded": 125000,
+    "loss": 2500000,
+    "cover": "covered"
+   },
+   "match": {
+    "venue": "vn2",
+    "power": "pw1",
+    "stage": "st2"
+   },
+   "set": "dev"
+  },
+  {
+   "id": "ar02",
+   "lang": "ar",
+   "note": "Arabic decimal separator, alf",
+   "text": "طلب تأمين: مهرجان جدة للطعام\nيقام المهرجان من 18 إلى 20 مارس 2027 في منتزه الضفة.\nالطاقة: سهم للمولدات.\nحد التعويض المطلوب 3٫2 مليون ريال والتحمل 160 ألف ريال.",
+   "expected": {
+    "name": "مهرجان جدة للطعام",
+    "type": "festival",
+    "start": "2027-03-18",
+    "end": "2027-03-20",
+    "limit": 3200000,
+    "ded": 160000,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn5",
+    "power": "pw2",
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "ar03",
+   "lang": "ar",
+   "note": "submission date, setup date, cover unclear",
+   "text": "الفعالية: أسبوع الخليج للتصميم\nتاريخ تقديم الطلب: 2 نوفمبر 2026\nتاريخ الفعالية: من 9 إلى 11 أبريل 2027، والتجهيز من 7 أبريل 2027.\nالموقع: مركز الشمال للمعارض\nحد التعويض 1,800,000 ريال والتحمل 90,000 ريال.\nتغطية تعطّل المورّد: غير واضحة في الوثيقة.",
+   "expected": {
+    "name": "أسبوع الخليج للتصميم",
+    "type": null,
+    "start": "2027-04-09",
+    "end": "2027-04-11",
+    "limit": 1800000,
+    "ded": 90000,
+    "loss": null,
+    "cover": "unknown"
+   },
+   "match": {
+    "venue": "vn1",
+    "power": null,
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "ar04",
+   "lang": "ar",
+   "note": "excluded cover",
+   "text": "طلب تأمين: حفل أضواء الشتاء\nالتاريخ: 22 يناير 2027\nالموقع: صالة المدينة\nالمسرح والصوت: مؤسسة آرك للصوتيات (سجل 7000000233)\nحد التعويض: 2.2 مليون ريال. التحمل: 110 ألف ريال.\nتعطّل المورّد: مستثنى.",
+   "expected": {
+    "name": "حفل أضواء الشتاء",
+    "type": "concert",
+    "start": "2027-01-22",
+    "end": "2027-01-22",
+    "limit": 2200000,
+    "ded": 110000,
+    "loss": null,
+    "cover": "excluded"
+   },
+   "match": {
+    "venue": "vn3",
+    "power": null,
+    "stage": "st1"
+   },
+   "set": "dev"
+  },
+  {
+   "id": "ar05",
+   "lang": "ar",
+   "note": "title contains 'قاعة', deductible percent",
+   "text": "طلب تأمين: جوائز قاعة الأعمال الكبرى\nيقام الحفل في 15 مايو 2027 في جناح البحيرة.\nالطاقة: وطن لحلول الطاقة، مع مولد احتياطي مؤكد.\nحد التعويض 900,000 ريال، والتحمل 5% من الحد.",
+   "expected": {
+    "name": "جوائز قاعة الأعمال الكبرى",
+    "type": null,
+    "start": "2027-05-15",
+    "end": "2027-05-15",
+    "limit": 900000,
+    "ded": 45000,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn7",
+    "power": "pw3",
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "ar06",
+   "lang": "ar",
+   "note": "numeric dates in Arabic digits, 'million' without a digit",
+   "text": "طلب تأمين: ماراثون الصحراء\nتاريخ الفعالية: ١٢/٠٢/٢٠٢٧ - ١٣/٠٢/٢٠٢٧\nالموقع: ساحة مخيم الصحراء\nالمولدات: سهم للمولدات (سجل ٧٠٠٠٠٠٠٣٨٨)\nحد التعويض: ١٬٢٥٠٬٠٠٠ ريال\nالتحمل: ٦٢٬٥٠٠ ريال\nالخسارة المغطاة المقدرة: مليون ريال",
+   "expected": {
+    "name": "ماراثون الصحراء",
+    "type": "sports",
+    "start": "2027-02-12",
+    "end": "2027-02-13",
+    "limit": 1250000,
+    "ded": 62500,
+    "loss": 1000000,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn9",
+    "power": "pw2",
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "ar07",
+   "lang": "ar",
+   "note": "invalid date, missing deductible",
+   "text": "طلب تأمين: ليلة رواد الأعمال\nتاريخ الفعالية: 30 فبراير 2027\nالموقع: مركز مؤتمرات الجامعة\nحد التعويض: 600,000 ريال",
+   "expected": {
+    "name": "ليلة رواد الأعمال",
+    "type": null,
+    "start": null,
+    "end": null,
+    "limit": 600000,
+    "ded": null,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn8",
+    "power": null,
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "ar08",
+   "lang": "ar",
+   "note": "cross-month, unknown power supplier",
+   "text": "طلب تأمين: معرض الكتاب الساحلي\nتاريخ الفعالية: من 28 أبريل إلى 2 مايو 2027\nالموقع: ساحة البلدة القديمة\nالصوتيات والمرئيات: صدى للصوتيات والمرئيات\nالطاقة: شركة الشرارة لتأجير المولدات\nحد التعويض 1.5 مليون ريال. التحمل 75,000 ريال. الخسارة المغطاة المقدرة 1.2 مليون ريال.\nتعطّل المورّد: مغطى.",
+   "expected": {
+    "name": "معرض الكتاب الساحلي",
+    "type": "exhibition",
+    "start": "2027-04-28",
+    "end": "2027-05-02",
+    "limit": 1500000,
+    "ded": 75000,
+    "loss": 1200000,
+    "cover": "covered"
+   },
+   "match": {
+    "venue": "vn6",
+    "power": null,
+    "stage": "st3"
+   },
+   "set": "dev"
+  },
+  {
+   "id": "ar09",
+   "lang": "ar",
+   "note": "venue not in portfolio",
+   "text": "طلب تأمين: منتدى الابتكار الصحي\nتاريخ الفعالية: 2027-06-08 إلى 2027-06-09\nالموقع: قاعة فندق التاج\nحد التعويض 750,000 ريال، التحمل 37,500 ريال.",
+   "expected": {
+    "name": "منتدى الابتكار الصحي",
+    "type": "conference",
+    "start": "2027-06-08",
+    "end": "2027-06-09",
+    "limit": 750000,
+    "ded": 37500,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": null,
+    "power": null,
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "ar10",
+   "lang": "ar",
+   "note": "name match without CR",
+   "text": "طلب تأمين: كرنفال المرح العائلي\nتاريخ الفعالية: 5-7 مارس 2027\nالموقع: ساحة الوادي المفتوحة\nالطاقة: ضياء للطاقة المؤقتة\nالمسرح: ليان لإنتاج الفعاليات (سجل 7000000417)\nحد التعويض: 4,000,000 ريال. التحمل: 200,000 ريال.\nتعطّل المورّد: مغطى بموجب الملحق.",
+   "expected": {
+    "name": "كرنفال المرح العائلي",
+    "type": "festival",
+    "start": "2027-03-05",
+    "end": "2027-03-07",
+    "limit": 4000000,
+    "ded": 200000,
+    "loss": null,
+    "cover": "covered"
+   },
+   "match": {
+    "venue": "vn4",
+    "power": "pw1",
+    "stage": "st2"
+   },
+   "set": "dev"
+  },
+  {
+   "id": "ar11",
+   "lang": "ar",
+   "note": "partial loss estimate",
+   "text": "طلب تأمين: بطولة الرياضات الإلكترونية\nتاريخ الفعالية: من 1 إلى 3 أغسطس 2027\nالموقع: صالة المدينة\nالطاقة: سهم للمولدات\nحد التعويض: 5 مليون ريال. التحمل: 250 ألف ريال. الخسارة المغطاة المقدرة: 3.5 مليون ريال.\nتعطّل المورّد: غير واضح.",
+   "expected": {
+    "name": "بطولة الرياضات الإلكترونية",
+    "type": "sports",
+    "start": "2027-08-01",
+    "end": "2027-08-03",
+    "limit": 5000000,
+    "ded": 250000,
+    "loss": 3500000,
+    "cover": "unknown"
+   },
+   "match": {
+    "venue": "vn3",
+    "power": "pw2",
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "ar12",
+   "lang": "ar",
+   "note": "no year",
+   "text": "طلب تأمين: معرض السيارات الربيعي\nتاريخ الفعالية: 14-16 مايو\nالموقع: مركز الشمال للمعارض\nحد التعويض: 2,000,000 ريال. التحمل: 100,000 ريال.",
+   "expected": {
+    "name": "معرض السيارات الربيعي",
+    "type": "exhibition",
+    "start": null,
+    "end": null,
+    "limit": 2000000,
+    "ded": 100000,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn1",
+    "power": null,
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "ar13",
+   "lang": "ar",
+   "note": "limit and deductible in one sentence",
+   "text": "طلب تأمين: أمسية الموسيقى الكلاسيكية\nتاريخ الفعالية: 3 ديسمبر 2027\nالموقع: منتزه الضفة\nالطاقة: ضياء للطاقة المؤقتة (سجل 7000000141)، ولا يوجد مولد احتياطي.\nالمسرح: آرك للمسارح والصوتيات\nحد التعويض 1,100,000 ريال والتحمل 55,000 ريال.",
+   "expected": {
+    "name": "أمسية الموسيقى الكلاسيكية",
+    "type": "concert",
+    "start": "2027-12-03",
+    "end": "2027-12-03",
+    "limit": 1100000,
+    "ded": 55000,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn5",
+    "power": "pw1",
+    "stage": "st1"
+   },
+   "set": "dev"
+  },
+  {
+   "id": "ar14",
+   "lang": "ar",
+   "note": "missing limit and deductible; stage name close to a portfolio supplier but different",
+   "text": "طلب تأمين: ملتقى القيادات\nتاريخ الفعالية: 10-11 أكتوبر 2027\nالموقع: جناح البحيرة\nالمسرح والصوت: صدى برو للصوتيات\nتعطّل المورّد: مغطى.\nالخسارة المغطاة المقدرة: 800,000 ريال.",
+   "expected": {
+    "name": "ملتقى القيادات",
+    "type": "conference",
+    "start": "2027-10-10",
+    "end": "2027-10-11",
+    "limit": null,
+    "ded": null,
+    "loss": 800000,
+    "cover": "covered"
+   },
+   "match": {
+    "venue": "vn7",
+    "power": null,
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "ar15",
+   "lang": "ar",
+   "note": "long cross-month event",
+   "text": "طلب تأمين: سوق رمضان الليلي\nتاريخ الفعالية: من 20 فبراير إلى 5 مارس 2027\nالموقع: ساحة البلدة القديمة\nالطاقة: وطن لحلول الطاقة (سجل 7000000502)\nحد التعويض: ٢٫٨ مليون ريال. التحمل: ١٤٠ ألف ريال.\nتعطّل المورّد: مغطى.",
+   "expected": {
+    "name": "سوق رمضان الليلي",
+    "type": "exhibition",
+    "start": "2027-02-20",
+    "end": "2027-03-05",
+    "limit": 2800000,
+    "ded": 140000,
+    "loss": null,
+    "cover": "covered"
+   },
+   "match": {
+    "venue": "vn6",
+    "power": "pw3",
+    "stage": null
+   },
+   "set": "dev"
+  },
+  {
+   "id": "h01",
+   "set": "holdout",
+   "lang": "en",
+   "note": "opens/closes wording",
+   "text": "Proposal for cancellation insurance\nEvent: Riyadh Coffee Expo\nThe exhibition opens on 7 March 2027 and closes on 9 March 2027.\nIt will be hosted at Northfield Exhibition Centre, halls A and B.\nTemporary electricity is contracted with Sahm Generators.\nRequested limit of indemnity: SAR 2.75 million; deductible SAR 137,500.",
+   "expected": {
+    "name": "Riyadh Coffee Expo",
+    "type": "exhibition",
+    "start": "2027-03-07",
+    "end": "2027-03-09",
+    "limit": 2750000,
+    "ded": 137500,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn1",
+    "power": "pw2",
+    "stage": null
+   }
+  },
+  {
+   "id": "h02",
+   "set": "holdout",
+   "lang": "en",
+   "note": "'show' type keyword is ambiguous",
+   "text": "Event name: National Day Fireworks Show\nDate of event: 23 September 2027\nVenue: Riverside Park\nSound and lighting by Sadaa Audio Visual (CR 7000000655)\nLimit SAR 1,000,000\nDeductible SAR 50,000\nCover for supplier failure: excluded",
+   "expected": {
+    "name": "National Day Fireworks Show",
+    "type": null,
+    "start": "2027-09-23",
+    "end": "2027-09-23",
+    "limit": 1000000,
+    "ded": 50000,
+    "loss": null,
+    "cover": "excluded"
+   },
+   "match": {
+    "venue": "vn5",
+    "power": null,
+    "stage": "st3"
+   }
+  },
+  {
+   "id": "h03",
+   "set": "holdout",
+   "lang": "en",
+   "note": "quote dates to ignore",
+   "text": "Application: Youth Football Cup\nQuote prepared on 14 October 2026, valid until 14 November 2026.\nMatches are played 2-6 June 2027 at City Arena.\nPower supplier: Watan Power Solutions (CR 7000000502)\nLimit SAR 3,000,000 / deductible SAR 150,000 / estimated loss SAR 2,400,000\nSupplier failure: covered",
+   "expected": {
+    "name": "Youth Football Cup",
+    "type": "sports",
+    "start": "2027-06-02",
+    "end": "2027-06-06",
+    "limit": 3000000,
+    "ded": 150000,
+    "loss": 2400000,
+    "cover": "covered"
+   },
+   "match": {
+    "venue": "vn3",
+    "power": "pw3",
+    "stage": null
+   }
+  },
+  {
+   "id": "h04",
+   "set": "holdout",
+   "lang": "en",
+   "note": "k suffix, percent deductible",
+   "text": "Application: Jazz in the Garden\nEvent dates: 17-18 April 2027\nVenue: Lakeside Pavilion\nStage: Arc Stage and Sound\nThe policy limit will be SAR 850k with a 5% deductible.",
+   "expected": {
+    "name": "Jazz in the Garden",
+    "type": null,
+    "start": "2027-04-17",
+    "end": "2027-04-18",
+    "limit": 850000,
+    "ded": 42500,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn7",
+    "power": null,
+    "stage": "st1"
+   }
+  },
+  {
+   "id": "h05",
+   "set": "holdout",
+   "lang": "en",
+   "note": "end before start",
+   "text": "Application: Smart Mobility Forum\nEvent dates: 2027-11-21 to 2027-11-20\nVenue: University Conference Centre\nLimit SAR 1.6M, deductible SAR 80K",
+   "expected": {
+    "name": "Smart Mobility Forum",
+    "type": "conference",
+    "start": null,
+    "end": null,
+    "limit": 1600000,
+    "ded": 80000,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn8",
+    "power": null,
+    "stage": null
+   }
+  },
+  {
+   "id": "h06",
+   "set": "holdout",
+   "lang": "ar",
+   "note": "opens/closes wording",
+   "text": "طلب تأمين: معرض القهوة السعودي\nيفتتح المعرض في 7 مارس 2027 ويختتم في 9 مارس 2027.\nالموقع: مركز الشمال للمعارض\nالكهرباء: سهم للمولدات\nحد التعويض: 2.75 مليون ريال، والتحمل: 137,500 ريال.",
+   "expected": {
+    "name": "معرض القهوة السعودي",
+    "type": "exhibition",
+    "start": "2027-03-07",
+    "end": "2027-03-09",
+    "limit": 2750000,
+    "ded": 137500,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn1",
+    "power": "pw2",
+    "stage": null
+   }
+  },
+  {
+   "id": "h07",
+   "set": "holdout",
+   "lang": "ar",
+   "note": "bare million",
+   "text": "اسم الفعالية: عرض الألعاب النارية لليوم الوطني\nتاريخ الفعالية: ٢٣ سبتمبر ٢٠٢٧\nالموقع: منتزه الضفة\nالصوت والإضاءة: صدى للصوتيات والمرئيات (سجل ٧٠٠٠٠٠٠٦٥٥)\nحد التعويض: مليون ريال\nالتحمل: ٥٠ ألف ريال\nتعطّل المورّد: مستثنى",
+   "expected": {
+    "name": "عرض الألعاب النارية لليوم الوطني",
+    "type": null,
+    "start": "2027-09-23",
+    "end": "2027-09-23",
+    "limit": 1000000,
+    "ded": 50000,
+    "loss": null,
+    "cover": "excluded"
+   },
+   "match": {
+    "venue": "vn5",
+    "power": null,
+    "stage": "st3"
+   }
+  },
+  {
+   "id": "h08",
+   "set": "holdout",
+   "lang": "ar",
+   "note": "quote dates to ignore",
+   "text": "طلب تأمين: كأس الشباب لكرة القدم\nتاريخ عرض السعر: 14 أكتوبر 2026، صالح حتى 14 نوفمبر 2026.\nتقام المباريات من 2 إلى 6 يونيو 2027 في صالة المدينة.\nمورد الطاقة: وطن لحلول الطاقة (سجل 7000000502)\nحد التعويض 3,000,000 ريال، التحمل 150,000 ريال، الخسارة المغطاة المقدرة 2,400,000 ريال.\nتعطّل المورّد: مغطى.",
+   "expected": {
+    "name": "كأس الشباب لكرة القدم",
+    "type": "sports",
+    "start": "2027-06-02",
+    "end": "2027-06-06",
+    "limit": 3000000,
+    "ded": 150000,
+    "loss": 2400000,
+    "cover": "covered"
+   },
+   "match": {
+    "venue": "vn3",
+    "power": "pw3",
+    "stage": null
+   }
+  },
+  {
+   "id": "h09",
+   "set": "holdout",
+   "lang": "ar",
+   "note": "alf, percent deductible",
+   "text": "طلب تأمين: أمسية الجاز في الحديقة\nتاريخ الفعالية: 17-18 أبريل 2027\nالموقع: جناح البحيرة\nالمسرح: آرك للمسارح والصوتيات\nحد التعويض 850 ألف ريال والتحمل 5% من الحد.",
+   "expected": {
+    "name": "أمسية الجاز في الحديقة",
+    "type": "concert",
+    "start": "2027-04-17",
+    "end": "2027-04-18",
+    "limit": 850000,
+    "ded": 42500,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn7",
+    "power": null,
+    "stage": "st1"
+   }
+  },
+  {
+   "id": "h10",
+   "set": "holdout",
+   "lang": "ar",
+   "note": "end before start",
+   "text": "طلب تأمين: منتدى التنقل الذكي\nتاريخ الفعالية: من 21 نوفمبر 2027 إلى 20 نوفمبر 2027\nالموقع: مركز مؤتمرات الجامعة\nحد التعويض 1.6 مليون ريال، التحمل 80 ألف ريال",
+   "expected": {
+    "name": "منتدى التنقل الذكي",
+    "type": "conference",
+    "start": null,
+    "end": null,
+    "limit": 1600000,
+    "ded": 80000,
+    "loss": null,
+    "cover": null
+   },
+   "match": {
+    "venue": "vn8",
+    "power": null,
+    "stage": null
+   }
+  }
+ ]
+}
